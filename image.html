@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Weather Image</title>
+	<link rel="stylesheet" href="assets/gallery.css">
+</head>
+<body>
+	<main class="image-page">
+		<img id="full-image" alt="">
+		<p id="image-error" role="status" hidden>Image not found. Return to the gallery and choose an image.</p>
+	</main>
+	<a class="back-button" href="#" onclick="history.back(); return false;">Back to gallery</a>
+	<script>
+		const imageName = new URLSearchParams(window.location.search).get("image");
+
+		if (imageName) {
+			const image = document.getElementById("full-image");
+			image.src = `images/${imageName}`;
+			image.alt = imageName;
+		} else {
+			document.getElementById("image-error").hidden = false;
+		}
+	</script>
+</body>
+</html>
